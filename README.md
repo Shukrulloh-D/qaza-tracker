@@ -8,9 +8,9 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # сборка в dist/
-npm run preview  # посмотреть собранную версию
+npm run dev
+npm run build
+npm run preview
 npm run lint
 ```
 
