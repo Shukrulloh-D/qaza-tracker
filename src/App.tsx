@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useCounters, type Counter } from "@/store/counters";
 import { DailyPlan } from "@/components/DailyPlan";
 import { QazaInfo } from "@/components/QazaInfo";
+import { TodayProgress } from "@/components/TodayProgress";
 
 const FIVE_PRAYERS = ["Бомдод", "Пешин", "Аср", "Шом", "Хуфтан"];
 
@@ -34,9 +35,7 @@ export default function App() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 pt-6 pb-28">
       <header className="mb-6">
-        <h1 className="text-2xl font-bold">
-          Каза намазы{total > 0 && <DailyPlan total={total} />}
-        </h1>
+        <h1 className="text-2xl font-bold">Каза намазы</h1>
         {counters.length > 0 && (
           <p className="text-muted-foreground mt-1">
             Всего осталось:{" "}
@@ -45,6 +44,8 @@ export default function App() {
             </span>
           </p>
         )}
+        {total > 0 && <DailyPlan />}
+        <TodayProgress />
       </header>
 
       {counters.length === 0 ? (
