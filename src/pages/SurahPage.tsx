@@ -5,10 +5,9 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
 import { Status } from '@/components/Status'
 import { Button } from '@/components/ui/button'
-import { AVAILABLE } from '@/data/translations'
+import { EDITIONS } from '@/data/translations'
 import { useT } from '@/i18n'
 import { arabicDigits, audioUrl, forFont, SURAHS, surahName, useSurah } from '@/lib/quran'
-import { useTranslationLang } from '@/lib/translation'
 import { cn } from '@/lib/utils'
 import { useReader } from '@/store/reader'
 import { useSettings } from '@/store/settings'
@@ -27,14 +26,14 @@ function Reader({ n }: { n: number }) {
   const size = useSettings((s) => s.arabicSize)
   const showTranslation = useSettings((s) => s.showTranslation)
   const set = useSettings((s) => s.set)
-  const { lang: trLang, fallback } = useTranslationLang()
+  const edition = EDITIONS[lang]
   const bookmarks = useReader((s) => s.bookmarks)
   const toggleBookmark = useReader((s) => s.toggleBookmark)
   const [params] = useSearchParams()
   const target = Number(params.get('a')) || 1
 
   const surah = SURAHS[n - 1]
-  const { data, error, retry } = useSurah(n, ['ar', trLang])
+  const { data, error, retry } = useSurah(n, ['ar', lang])
   // Басмала — отдельный аят только в аль-Фатихе; в суре 9 её нет вовсе.
   const { data: fatiha } = useSurah(1, ['ar'])
   const audio = useAudio(n, surah.ayahs)
@@ -79,7 +78,6 @@ function Reader({ n }: { n: number }) {
         </label>
       </div>
       {audio.error && <p role="alert" className="text-destructive mb-4 text-sm">{t.quran.audioError}</p>}
-      {fallback && showTranslation && <p className="bg-accent mb-4 rounded-xl p-3 text-sm">{t.quran.noTranslation}</p>}
 
       {!data ? (
         <Status error={error} retry={retry} />
@@ -97,7 +95,7 @@ function Reader({ n }: { n: number }) {
                   <p lang="ar" className="arabic" style={{ fontSize: size }}>
                     {forFont(text)} <span className="text-gold whitespace-nowrap">﴿{arabicDigits(a)}﴾</span>
                   </p>
-                  {showTranslation && <p className="mt-2 text-[1.05rem] leading-relaxed">{data[1][i]}</p>}
+                  {showTranslation && <p lang={lang} className="mt-2 text-[1.05rem] leading-relaxed whitespace-pre-line">{data[1][i]}</p>}
                   <div className="text-muted-foreground mt-2 flex items-center gap-1">
                     <span className="mr-auto text-sm tabular-nums">{n}:{a}</span>
                     <Button variant="ghost" size="icon" onClick={() => (audio.current === a ? audio.stop() : audio.play(a))} aria-label={`${audio.current === a ? t.quran.stop : t.quran.play} ${n}:${a}`}>
@@ -116,7 +114,7 @@ function Reader({ n }: { n: number }) {
           </ol>
           {showTranslation && (
             <p className="text-muted-foreground mt-4 text-sm">
-              {t.quran.translation}: {AVAILABLE[trLang]?.author}, {AVAILABLE[trLang]?.source}{AVAILABLE[trLang]?.version && ` (${AVAILABLE[trLang]?.version})`}. {t.quran.meaning}
+              {t.quran.translation}: {edition.author}, {edition.source} ({edition.version}). {t.quran.meaning}
             </p>
           )}
         </>

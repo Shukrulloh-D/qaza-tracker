@@ -10,7 +10,7 @@ export const en: Dict = {
   nav: { home: 'Home', prayer: 'Prayer', quran: 'Quran', qaza: 'Qaza', more: 'More' },
   sections: {
     names: ['99 Names of Allah', 'With the ayahs they appear in'],
-    hadith: ['Hadith', 'With number and grade'],
+    hadith: ['Hadith', '723 hadiths with grade and source'],
     duas: ['Duas from the Quran', 'Supplications in the words of the Quran'],
     stories: ['Stories of the prophets', 'As the Quran tells them'],
     tasbih: ['Tasbih', 'Dhikr counter'],
@@ -41,7 +41,6 @@ export const en: Dict = {
     mecca: 'Meccan', medina: 'Medinan', juzN: 'Juz', noBookmarks: 'No bookmarks yet. Tap the bookmark icon next to an ayah.',
     translation: 'Translation', showTranslation: 'Show translation', fontSize: 'Arabic text size', play: 'Listen', stop: 'Stop',
     bookmark: 'Bookmark', next: 'Next surah', prev: 'Previous surah', audioError: 'Could not play audio. You need to be online.',
-    noTranslation: 'A verified translation in this language has not been added yet, so Russian is shown.',
     meaning: 'A translation conveys the meaning and does not replace the Arabic text of the Quran.',
     textSearch: 'Search the translation', textSearchHint: 'A word from the translation, at least 3 letters', found: 'Found',
   },
@@ -52,7 +51,8 @@ export const en: Dict = {
     english: 'Meaning (from the hadith translation)',
   },
   hadith: {
-    grade: 'Grade', explanation: 'Explanation', fallback: 'There is no verified translation in this language, so another one is shown.',
+    more: 'Show more',
+    grade: 'Grade', explanation: 'Explanation', fallback: 'This hadith has no English translation, so another language is shown.',
     searchPlaceholder: 'A word from the hadith',
   },
   duas: {

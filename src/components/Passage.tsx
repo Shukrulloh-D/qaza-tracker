@@ -4,7 +4,6 @@ import { Status } from '@/components/Status'
 import type { Passage as PassageRef } from '@/data/passages'
 import { useT } from '@/i18n'
 import { arabicDigits, forFont, surahName, useSurah } from '@/lib/quran'
-import { useTranslationLang } from '@/lib/translation'
 import { useSettings } from '@/store/settings'
 
 /** Отрывок Корана: арабский текст, перевод и ссылка на суру. */
@@ -12,8 +11,7 @@ export function Passage({ passage: [s, from, to] }: { passage: PassageRef }) {
   const t = useT()
   const lang = useSettings((x) => x.lang)
   const size = useSettings((x) => x.arabicSize)
-  const { lang: trLang } = useTranslationLang()
-  const { data, error, retry } = useSurah(s, ['ar', trLang])
+  const { data, error, retry } = useSurah(s, ['ar', lang])
 
   if (!data) return <Status error={error} retry={retry} />
   const [ar, tr] = data
@@ -27,7 +25,7 @@ export function Passage({ passage: [s, from, to] }: { passage: PassageRef }) {
             <p lang="ar" className="arabic" style={{ fontSize: size }}>
               {forFont(ar[a - 1])} <span className="text-gold">﴿{arabicDigits(a)}﴾</span>
             </p>
-            <p className="mt-1 leading-relaxed">
+            <p lang={lang} className="mt-1 leading-relaxed whitespace-pre-line">
               {list.length > 1 && <span className="text-muted-foreground tabular-nums">{a}. </span>}
               {tr[a - 1]}
             </p>

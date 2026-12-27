@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "data:quran": "npm i --no-save quran-json@3.1.2 && node scripts/build-quran.mjs"
+    "data": "node scripts/fetch-sources.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^6.0.0",

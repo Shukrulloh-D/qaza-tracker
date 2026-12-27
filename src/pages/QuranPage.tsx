@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useT } from '@/i18n'
 import { JUZ, loadSurah, normalize, surahName, SURAHS, type Surah } from '@/lib/quran'
-import { useTranslationLang } from '@/lib/translation'
 import { useReader } from '@/store/reader'
 import { useSettings } from '@/store/settings'
 
@@ -130,7 +129,6 @@ function SearchResults({ query }: { query: string }) {
 function TextSearch({ query }: { query: string }) {
   const t = useT()
   const lang = useSettings((s) => s.lang)
-  const { lang: trLang } = useTranslationLang()
   const deferred = useDeferredValue(query)
   const [all, setAll] = useState<{ lang: string; surahs: string[][] } | null>(null)
   const [error, setError] = useState(false)
@@ -138,16 +136,16 @@ function TextSearch({ query }: { query: string }) {
   // Поиск по всему переводу требует все 114 файлов; они кэшируются, второй раз не качаются.
   useEffect(() => {
     let alive = true
-    Promise.all(SURAHS.map((s) => loadSurah(s.n, trLang)))
-      .then((surahs) => alive && setAll({ lang: trLang, surahs }))
+    Promise.all(SURAHS.map((s) => loadSurah(s.n, lang)))
+      .then((surahs) => alive && setAll({ lang: lang, surahs }))
       .catch(() => alive && setError(true))
     return () => {
       alive = false
     }
-  }, [trLang])
+  }, [lang])
 
   if (error) return <p className="py-6 text-center">{t.loadError}</p>
-  if (all?.lang !== trLang) return <p className="text-muted-foreground py-6 text-center">{t.loading}</p>
+  if (all?.lang !== lang) return <p className="text-muted-foreground py-6 text-center">{t.loading}</p>
 
   const hits = all.surahs.flatMap((verses, i) =>
     verses.flatMap((text, j) => (normalize(text).includes(deferred) ? [{ s: i + 1, a: j + 1, text }] : [])),
@@ -159,7 +157,7 @@ function TextSearch({ query }: { query: string }) {
         {hits.slice(0, 100).map((h) => (
           <Link key={`${h.s}:${h.a}`} to={`/quran/${h.s}?a=${h.a}`} className="bg-card hover:bg-accent block rounded-xl border p-4">
             <span className="text-primary text-sm font-medium">{surahName(h.s, lang)}, {h.s}:{h.a}</span>
-            <span className="mt-1 block">{h.text}</span>
+            <span className="mt-1 block whitespace-pre-line">{h.text}</span>
           </Link>
         ))}
       </div>
