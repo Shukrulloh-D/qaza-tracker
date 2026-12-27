@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { PageHeader } from '@/components/PageHeader'
-import { AVAILABLE, HADITH_SOURCE, type Edition } from '@/data/translations'
+import { EDITIONS, HADITH_SOURCE, type Edition } from '@/data/translations'
 import { useT } from '@/i18n'
 
 export default function SourcesPage() {
@@ -13,9 +13,9 @@ export default function SourcesPage() {
       <p className="mb-5">{s.intro}</p>
       <dl className="bg-card divide-y rounded-xl border">
         <Row title={s.arabic}><Out url="https://quranenc.com">QuranEnc.com</Out></Row>
-        <Row title={s.russian}><EditionLink edition={AVAILABLE.ru} /></Row>
-        <Row title={s.english}><EditionLink edition={AVAILABLE.en} /></Row>
-        {AVAILABLE.tg && <Row title={s.tajik}><EditionLink edition={AVAILABLE.tg} /></Row>}
+        <Row title={s.russian}><EditionLink edition={EDITIONS.ru} /></Row>
+        <Row title={s.english}><EditionLink edition={EDITIONS.en} /></Row>
+        <Row title={s.tajik}><EditionLink edition={EDITIONS.tg} /></Row>
         <Row title={s.names}>{s.namesText}</Row>
         <Row title={s.hadith}><EditionLink edition={HADITH_SOURCE} /></Row>
         <Row title={s.times}>{s.timesText}</Row>
@@ -38,5 +38,6 @@ const Out = ({ url, children }: { url: string; children: ReactNode }) => (
   <a href={url} target="_blank" rel="noreferrer" className="text-primary hover:underline">{children}</a>
 )
 
-const EditionLink = ({ edition: e }: { edition: Edition | null }) =>
-  e && <>{e.author}, <Out url={e.url}>{e.source}</Out>{e.version && `, ${e.version}`}</>
+const EditionLink = ({ edition: e }: { edition: Edition }) => (
+  <>{e.author}, <Out url={e.url}>{e.source}</Out>, {e.version}</>
+)

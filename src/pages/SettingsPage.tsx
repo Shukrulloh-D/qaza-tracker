@@ -8,7 +8,6 @@ import { CITIES } from '@/data/cities'
 import { LANG_NAMES, useT } from '@/i18n'
 import { PRAYERS } from '@/lib/prayer'
 import { loadSurah, SURAHS } from '@/lib/quran'
-import { useTranslationLang } from '@/lib/translation'
 import { METHODS, useSettings, type Lang, type MethodId, type Theme } from '@/store/settings'
 
 export default function SettingsPage() {
@@ -125,7 +124,7 @@ function Stepper({ label, value, limit, onChange }: StepperProps) {
 /** Запрашивает все суры: service worker кладёт их в кэш, и дальше они открываются без сети. */
 function OfflineDownload() {
   const t = useT()
-  const { lang } = useTranslationLang()
+  const lang = useSettings((s) => s.lang)
   const [done, setDone] = useState(0)
   const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
 

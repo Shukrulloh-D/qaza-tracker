@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { getSurahMeta } from 'quran-meta/hafs'
 import { describe, expect, it } from 'vitest'
 
@@ -11,7 +11,8 @@ import juz from './juz.json'
 import names from './names.json'
 import { DUAS, STORIES } from './passages'
 import surahs from './surahs.json'
-import { AVAILABLE } from './translations'
+import categories from './hadith-categories.json'
+import { EDITIONS } from './translations'
 
 const read = (lang: string, n: number): string[] => JSON.parse(readFileSync(`public/data/quran/${lang}/${n}.json`, 'utf8'))
 const ar = surahs.map((s) => read('ar', s.n))
@@ -26,7 +27,7 @@ describe('Коран', () => {
     surahs.forEach((s) => expect(s.ayahs, `сура ${s.n}`).toBe(getSurahMeta(s.n as 1).ayahCount))
   })
 
-  it.each(Object.keys(AVAILABLE).filter((l) => AVAILABLE[l as 'ru']))('%s: у каждого аята есть перевод', (lang) => {
+  it.each(Object.keys(EDITIONS))('%s: у каждого аята есть перевод', (lang) => {
     surahs.forEach((s, i) => {
       const verses = read(lang, s.n)
       expect(verses, `сура ${s.n}`).toHaveLength(ar[i].length)
@@ -93,14 +94,22 @@ describe('Дуа и истории', () => {
 })
 
 describe('Хадисы', () => {
-  it('у каждого есть арабский текст, перевод и ссылка на сборник', () => {
-    expect(existsSync('public/data/hadith.json')).toBe(true)
-    const list = JSON.parse(readFileSync('public/data/hadith.json', 'utf8'))
-    expect(new Set(list.map((h: { id: string }) => h.id)).size).toBe(list.length)
-    for (const h of list) {
-      expect(h.ar, h.id).toMatch(/[\u0600-\u06FF]{3}/)
-      expect(Object.keys(h.tr).length, h.id).toBeGreaterThan(0)
-      for (const x of Object.values<{ text: string; ref: string }>(h.tr)) expect(x.text && x.ref, h.id).toBeTruthy()
+  type Text = { text: string; grade: string; ref: string }
+  const load = (lang: string, id: string) => JSON.parse(readFileSync(`public/data/hadith/${lang}/${id}.json`, 'utf8'))
+
+  it.each(categories.map((c) => [c.ru, c] as const))('%s: у каждого есть арабский текст, перевод, сборник и степень', (_, c) => {
+    const ar: { id: string; text: string }[] = load('ar', c.id)
+    expect(ar).toHaveLength(c.count)
+    for (const h of ar) expect(h.text, h.id).toMatch(/[\u0600-\u06FF]{3}/)
+    const ids = new Set(ar.map((h) => h.id))
+    for (const lang of ['ru', 'tg', 'en']) {
+      const texts: Record<string, Text> = load(lang, c.id)
+      if (lang === 'tg') expect(Object.keys(texts)).toHaveLength(c.count)
+      for (const [id, x] of Object.entries(texts)) {
+        expect(ids.has(id), id).toBe(true)
+        expect(Boolean(x.text && x.grade && x.ref), `${lang} ${id}`).toBe(true)
+        expect(x.grade + x.ref, `${lang} ${id}`).not.toMatch(/[\u0621-\u064A]/)
+      }
     }
   })
 })

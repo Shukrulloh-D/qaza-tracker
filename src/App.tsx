@@ -44,6 +44,7 @@ export default function App() {
           <Route path="/more" element={<MorePage />} />
           <Route path="/names" element={<NamesPage />} />
           <Route path="/hadith" element={<HadithPage />} />
+          <Route path="/hadith/:category" element={<HadithPage />} />
           <Route path="/duas" element={<DuasPage />} />
           <Route path="/stories" element={<StoriesPage />} />
           <Route path="/stories/:id" element={<StoryPage />} />
