@@ -1,0 +1,42 @@
+/** Город для расчёта времени намаза: координаты и часовой пояс (IANA). */
+export type City = { id: string; ru: string; tg: string; en: string; lat: number; lng: number; tz: string }
+
+const DU = 'Asia/Dushanbe'
+
+export const CITIES: City[] = [
+  { id: 'dushanbe', ru: 'Душанбе', tg: 'Душанбе', en: 'Dushanbe', lat: 38.5598, lng: 68.787, tz: DU },
+  { id: 'khujand', ru: 'Худжанд', tg: 'Хуҷанд', en: 'Khujand', lat: 40.2826, lng: 69.6222, tz: DU },
+  { id: 'bokhtar', ru: 'Бохтар', tg: 'Бохтар', en: 'Bokhtar', lat: 37.8364, lng: 68.7803, tz: DU },
+  { id: 'kulob', ru: 'Куляб', tg: 'Кӯлоб', en: 'Kulob', lat: 37.9146, lng: 69.7845, tz: DU },
+  { id: 'istaravshan', ru: 'Истаравшан', tg: 'Истаравшан', en: 'Istaravshan', lat: 39.9142, lng: 69.0033, tz: DU },
+  { id: 'panjakent', ru: 'Пенджикент', tg: 'Панҷакент', en: 'Panjakent', lat: 39.4952, lng: 67.6093, tz: DU },
+  { id: 'isfara', ru: 'Исфара', tg: 'Исфара', en: 'Isfara', lat: 40.1265, lng: 70.6253, tz: DU },
+  { id: 'konibodom', ru: 'Канибадам', tg: 'Конибодом', en: 'Konibodom', lat: 40.2941, lng: 70.4312, tz: DU },
+  { id: 'tursunzoda', ru: 'Турсунзаде', tg: 'Турсунзода', en: 'Tursunzoda', lat: 38.5108, lng: 68.2303, tz: DU },
+  { id: 'hisor', ru: 'Гиссар', tg: 'Ҳисор', en: 'Hisor', lat: 38.525, lng: 68.5514, tz: DU },
+  { id: 'vahdat', ru: 'Вахдат', tg: 'Ваҳдат', en: 'Vahdat', lat: 38.5563, lng: 69.0135, tz: DU },
+  { id: 'norak', ru: 'Нурек', tg: 'Норак', en: 'Norak', lat: 38.3884, lng: 69.325, tz: DU },
+  { id: 'danghara', ru: 'Дангара', tg: 'Данғара', en: 'Danghara', lat: 38.0958, lng: 69.3394, tz: DU },
+  { id: 'khorugh', ru: 'Хорог', tg: 'Хоруғ', en: 'Khorugh', lat: 37.4897, lng: 71.5531, tz: DU },
+  { id: 'moscow', ru: 'Москва', tg: 'Маскав', en: 'Moscow', lat: 55.7558, lng: 37.6173, tz: 'Europe/Moscow' },
+  { id: 'spb', ru: 'Санкт-Петербург', tg: 'Санкт-Петербург', en: 'Saint Petersburg', lat: 59.9343, lng: 30.3351, tz: 'Europe/Moscow' },
+  { id: 'kazan', ru: 'Казань', tg: 'Қазон', en: 'Kazan', lat: 55.7963, lng: 49.1088, tz: 'Europe/Moscow' },
+  { id: 'ufa', ru: 'Уфа', tg: 'Уфа', en: 'Ufa', lat: 54.7388, lng: 55.9721, tz: 'Asia/Yekaterinburg' },
+  { id: 'yekaterinburg', ru: 'Екатеринбург', tg: 'Екатеринбург', en: 'Yekaterinburg', lat: 56.8389, lng: 60.6057, tz: 'Asia/Yekaterinburg' },
+  { id: 'novosibirsk', ru: 'Новосибирск', tg: 'Новосибирск', en: 'Novosibirsk', lat: 55.0084, lng: 82.9357, tz: 'Asia/Novosibirsk' },
+  { id: 'makhachkala', ru: 'Махачкала', tg: 'Маҳачқалъа', en: 'Makhachkala', lat: 42.9849, lng: 47.5047, tz: 'Europe/Moscow' },
+  { id: 'grozny', ru: 'Грозный', tg: 'Грозний', en: 'Grozny', lat: 43.3178, lng: 45.6949, tz: 'Europe/Moscow' },
+  { id: 'tashkent', ru: 'Ташкент', tg: 'Тошкент', en: 'Tashkent', lat: 41.2995, lng: 69.2401, tz: 'Asia/Tashkent' },
+  { id: 'samarkand', ru: 'Самарканд', tg: 'Самарқанд', en: 'Samarkand', lat: 39.6542, lng: 66.9597, tz: 'Asia/Samarkand' },
+  { id: 'bukhara', ru: 'Бухара', tg: 'Бухоро', en: 'Bukhara', lat: 39.7681, lng: 64.4556, tz: 'Asia/Samarkand' },
+  { id: 'almaty', ru: 'Алматы', tg: 'Алмаато', en: 'Almaty', lat: 43.222, lng: 76.8512, tz: 'Asia/Almaty' },
+  { id: 'astana', ru: 'Астана', tg: 'Остона', en: 'Astana', lat: 51.1694, lng: 71.4491, tz: 'Asia/Almaty' },
+  { id: 'bishkek', ru: 'Бишкек', tg: 'Бишкек', en: 'Bishkek', lat: 42.8746, lng: 74.5698, tz: 'Asia/Bishkek' },
+  { id: 'istanbul', ru: 'Стамбул', tg: 'Истанбул', en: 'Istanbul', lat: 41.0082, lng: 28.9784, tz: 'Europe/Istanbul' },
+  { id: 'makkah', ru: 'Мекка', tg: 'Макка', en: 'Makkah', lat: 21.4225, lng: 39.8262, tz: 'Asia/Riyadh' },
+  { id: 'madinah', ru: 'Медина', tg: 'Мадина', en: 'Madinah', lat: 24.4672, lng: 39.6112, tz: 'Asia/Riyadh' },
+  { id: 'dubai', ru: 'Дубай', tg: 'Дубай', en: 'Dubai', lat: 25.2048, lng: 55.2708, tz: 'Asia/Dubai' },
+  { id: 'london', ru: 'Лондон', tg: 'Лондон', en: 'London', lat: 51.5074, lng: -0.1278, tz: 'Europe/London' },
+  { id: 'berlin', ru: 'Берлин', tg: 'Берлин', en: 'Berlin', lat: 52.52, lng: 13.405, tz: 'Europe/Berlin' },
+  { id: 'newyork', ru: 'Нью-Йорк', tg: 'Ню-Йорк', en: 'New York', lat: 40.7128, lng: -74.006, tz: 'America/New_York' },
+]

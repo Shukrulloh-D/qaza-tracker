@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { fill, formatDate, useT } from "@/i18n";
+import { useSettings } from "@/store/settings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MAX_PER_DAY, useCounters } from "@/store/counters";
@@ -8,6 +10,8 @@ const PRESETS: readonly number[] = [1, 2, 3, 5, 10];
 
 /** Цель «N каза в день за каждый намаз» и за сколько дней всё восполнится. */
 export function DailyPlan() {
+  const t = useT().qaza;
+  const lang = useSettings((s) => s.lang);
   const counters = useCounters((s) => s.counters);
   const perDay = useCounters((s) => s.perDay);
   const setPerDay = useCounters((s) => s.setPerDay);
@@ -30,16 +34,12 @@ export function DailyPlan() {
   const days = Math.max(0, ...counters.map((c) => Math.ceil(c.count / perDay)));
   const finishDate = new Date(today);
   finishDate.setDate(today.getDate() + days);
-  const finish = finishDate.toLocaleDateString("ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const finish = formatDate(finishDate, lang, true);
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
       <span className="text-muted-foreground">
-        Каза за каждый намаз в день:
+        {t.perDay}
       </span>
       {PRESETS.map((n) => (
         <Button
@@ -60,8 +60,8 @@ export function DailyPlan() {
         inputMode="numeric"
         min={1}
         max={MAX_PER_DAY}
-        placeholder="своё"
-        aria-label="Своё число каза в день"
+        placeholder={t.own}
+        aria-label={t.ownLabel}
         value={draft ?? (isPreset ? "" : perDay)}
         onFocus={() => setDraft(isPreset ? "" : String(perDay))}
         onChange={(e) => setDraft(e.target.value)}
@@ -79,9 +79,11 @@ export function DailyPlan() {
       />
       {days > 0 && (
         <span className="w-full">
-          Это <b className="tabular-nums">{perDay * counters.filter((c) => c.count > 0).length}</b>{" "}
-          каза в день. Закончите примерно за{" "}
-          <b className="tabular-nums">{days}</b> дн., к {finish}
+          {fill(t.plan, {
+            n: perDay * counters.filter((c) => c.count > 0).length,
+            days,
+            date: finish,
+          })}
         </span>
       )}
     </div>

@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useT } from '@/i18n'
 
 type Props = {
   open: boolean
@@ -19,12 +20,6 @@ type Props = {
   mode: 'create' | 'rename' | 'preset'
   initialName?: string
   onSubmit: (values: { name: string; count: number }) => void
-}
-
-const texts = {
-  create: { title: 'Новый блок', description: 'Например, «Бомдод» и сколько намазов пропущено.', submit: 'Создать' },
-  rename: { title: 'Переименовать', description: 'Новое название блока.', submit: 'Сохранить' },
-  preset: { title: '5 намазов сразу', description: 'Создадим блоки Бомдод, Пешин, Аср, Шом и Хуфтон с одинаковым числом.', submit: 'Создать' },
 }
 
 export function CounterFormDialog(props: Props) {
@@ -41,7 +36,13 @@ export function CounterFormDialog(props: Props) {
 function CounterForm({ mode, initialName = '', onSubmit, onOpenChange }: Props) {
   const [name, setName] = useState(initialName)
   const [count, setCount] = useState('')
-  const t = texts[mode]
+  const dict = useT()
+  const q = dict.qaza
+  const t = {
+    create: { title: q.newTitle, description: q.newText, submit: dict.create },
+    rename: { title: q.rename, description: q.renameText, submit: dict.save },
+    preset: { title: q.presetTitle, description: q.presetText, submit: dict.create },
+  }[mode]
 
   const needsName = mode !== 'preset'
   const needsCount = mode !== 'rename'
@@ -63,12 +64,12 @@ function CounterForm({ mode, initialName = '', onSubmit, onOpenChange }: Props) 
 
       {needsName && (
         <div className="grid gap-2">
-          <Label htmlFor="counter-name">Название</Label>
+          <Label htmlFor="counter-name">{q.name}</Label>
           <Input
             id="counter-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Бомдод"
+            placeholder={dict.prayers.fajr}
             maxLength={40}
             autoFocus
           />
@@ -77,7 +78,7 @@ function CounterForm({ mode, initialName = '', onSubmit, onOpenChange }: Props) 
 
       {needsCount && (
         <div className="grid gap-2">
-          <Label htmlFor="counter-count">Сколько осталось восполнить</Label>
+          <Label htmlFor="counter-count">{q.howMany}</Label>
           <Input
             id="counter-count"
             type="number"
@@ -93,7 +94,7 @@ function CounterForm({ mode, initialName = '', onSubmit, onOpenChange }: Props) 
 
       <DialogFooter>
         <Button type="button" variant="outline" size="lg" onClick={() => onOpenChange(false)}>
-          Отмена
+          {dict.cancel}
         </Button>
         <Button type="submit" size="lg" disabled={!canSubmit}>
           {t.submit}

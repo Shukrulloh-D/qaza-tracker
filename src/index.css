@@ -1,7 +1,8 @@
 @import "tailwindcss";
+@import "@fontsource/amiri-quran/arabic.css";
 
-/* Тёмная тема включается автоматически по настройке системы. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Тёмная тема — класс dark на <html>. Его ставит lib/theme.ts по настройке или по системе. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --radius: 0.75rem;
@@ -23,29 +24,30 @@
   --border: oklch(0.91 0.01 160);
   --input: oklch(0.91 0.01 160);
   --ring: oklch(0.52 0.12 162);
+  --gold: oklch(0.6 0.1 80);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.17 0.015 165);
-    --foreground: oklch(0.96 0.01 160);
-    --card: oklch(0.22 0.018 165);
-    --card-foreground: oklch(0.96 0.01 160);
-    --popover: oklch(0.22 0.018 165);
-    --popover-foreground: oklch(0.96 0.01 160);
-    --primary: oklch(0.7 0.13 162);
-    --primary-foreground: oklch(0.17 0.015 165);
-    --secondary: oklch(0.28 0.02 165);
-    --secondary-foreground: oklch(0.96 0.01 160);
-    --muted: oklch(0.28 0.02 165);
-    --muted-foreground: oklch(0.7 0.02 160);
-    --accent: oklch(0.3 0.025 165);
-    --accent-foreground: oklch(0.96 0.01 160);
-    --destructive: oklch(0.65 0.2 25);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.7 0.13 162);
-  }
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.015 165);
+  --foreground: oklch(0.96 0.01 160);
+  --card: oklch(0.22 0.018 165);
+  --card-foreground: oklch(0.96 0.01 160);
+  --popover: oklch(0.22 0.018 165);
+  --popover-foreground: oklch(0.96 0.01 160);
+  --primary: oklch(0.7 0.13 162);
+  --primary-foreground: oklch(0.17 0.015 165);
+  --secondary: oklch(0.28 0.02 165);
+  --secondary-foreground: oklch(0.96 0.01 160);
+  --muted: oklch(0.28 0.02 165);
+  --muted-foreground: oklch(0.7 0.02 160);
+  --accent: oklch(0.3 0.025 165);
+  --accent-foreground: oklch(0.96 0.01 160);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.13 162);
+  --gold: oklch(0.8 0.1 85);
 }
 
 /* Делает CSS-переменные доступными как классы Tailwind: bg-primary, text-muted-foreground и т.д. */
@@ -72,6 +74,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --font-quran: "Amiri Quran", "Amiri", "Scheherazade New", serif;
 }
 
 @layer base {
@@ -85,4 +89,16 @@
     @apply bg-background text-foreground antialiased;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
+}
+
+/* Арабский текст: крупный межстрочный интервал, иначе огласовки соседних строк слипаются. */
+@utility arabic {
+  font-family: var(--font-quran);
+  direction: rtl;
+  line-height: 2.3 !important; /* сильнее, чем у классов text-xl и т. п. */
+}
+
+/* Восьмиконечная звезда (руб аль-хизб) вокруг номера суры и аята. */
+@utility star {
+  clip-path: polygon(50% 0%, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0% 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
 }

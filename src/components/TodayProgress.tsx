@@ -1,5 +1,6 @@
 import { FlameIcon } from "lucide-react";
 
+import { useT } from "@/i18n";
 import { dayKey, useCounters, type DoneLog } from "@/store/counters";
 
 /** Сколько дней подряд (до сегодня включительно) было хоть одно восполнение. */
@@ -17,6 +18,7 @@ function getStreak(log: DoneLog) {
 
 /** «Сегодня восполнено 7 из 10» + полоска прогресса + серия дней. */
 export function TodayProgress() {
+  const t = useT().qaza;
   const counters = useCounters((s) => s.counters);
   const perDay = useCounters((s) => s.perDay);
   const log = useCounters((s) => s.log);
@@ -34,19 +36,19 @@ export function TodayProgress() {
     <div className="bg-card mt-4 rounded-xl border p-4 text-sm">
       <div className="flex items-center justify-between gap-2">
         <span>
-          Сегодня восполнено:{" "}
+          {t.todayDone}{" "}
           <b className="tabular-nums">{doneToday}</b>
           {goal > 0 && (
-            <span className="text-muted-foreground tabular-nums"> из {goal}</span>
+            <span className="text-muted-foreground tabular-nums"> {t.of} {goal}</span>
           )}
-          {reached && <span className="ml-2 text-green-600">✓ цель выполнена</span>}
+          {reached && <span className="ml-2 text-green-600">✓ {t.goalDone}</span>}
         </span>
         {streak > 0 && (
           <span
             className="flex items-center gap-1 font-semibold text-orange-500 tabular-nums"
-            title="Дней подряд с восполнением"
+            title={t.streak}
           >
-            <FlameIcon className="size-4" /> {streak} дн.
+            <FlameIcon className="size-4" /> {streak} {t.days}
           </span>
         )}
       </div>
