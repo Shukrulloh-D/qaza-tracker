@@ -31,27 +31,29 @@ export function loadSurah(n: number, lang: TextLang): Promise<string[]> {
   return p
 }
 
-type Loaded = { key: string; data: string[][] | null; error: boolean }
+type Loaded = { n: number; langs: TextLang[]; data: string[][] | null; error: boolean }
 
 /** Загружает сразу несколько языков одной суры: useSurah(1, ['ar', 'ru']). */
 export function useSurah(n: number, langs: TextLang[]) {
   const key = `${n}:${langs.join()}`
   const [attempt, setAttempt] = useState(0)
-  const [state, setState] = useState<Loaded>({ key, data: null, error: false })
+  const [state, setState] = useState<Loaded>({ n, langs, data: null, error: false })
 
   useEffect(() => {
     let alive = true
     const [num, list] = key.split(':')
-    Promise.all(list.split(',').map((l) => loadSurah(Number(num), l as TextLang)))
-      .then((data) => alive && setState({ key, data, error: false }))
-      .catch(() => alive && setState({ key, data: null, error: true }))
+    const from = { n: Number(num), langs: list.split(',') as TextLang[] }
+    Promise.all(from.langs.map((l) => loadSurah(from.n, l)))
+      .then((data) => alive && setState({ ...from, data, error: false }))
+      .catch(() => alive && setState({ ...from, data: null, error: true }))
     return () => {
       alive = false
     }
   }, [key, attempt])
 
-  // Пока грузится новая сура, старую не показываем.
-  const current = state.key === key ? state : { data: null, error: false }
+  // Другую суру не показываем, пока она грузится. А при смене перевода прежний текст остаётся
+  // на экране, чтобы страница не прыгала; поэтому вместе с текстом отдаём и его языки.
+  const current = state.n === n ? state : { langs, data: null, error: false }
   return { ...current, retry: () => setAttempt((a) => a + 1) }
 }
 

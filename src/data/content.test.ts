@@ -8,6 +8,7 @@ import { ru } from '@/i18n/ru'
 import { tg } from '@/i18n/tg'
 
 import juz from './juz.json'
+import meanings from './name-meanings.json'
 import names from './names.json'
 import { DUAS, STORIES } from './passages'
 import surahs from './surahs.json'
@@ -57,6 +58,23 @@ describe('99 имён', () => {
   it('ровно 99, у каждого есть все поля', () => {
     expect(names).toHaveLength(99)
     names.forEach((n) => expect([n.ar, n.en, n.enName, n.ru, n.tg].every(Boolean), n.ru).toBe(true))
+  })
+  it('у каждого имени есть перевод и пояснение на русском и таджикском', () => {
+    expect(meanings).toHaveLength(99)
+    meanings.forEach((m, i) => expect([m.ru.short, m.ru.text, m.tg.short, m.tg.text].every(Boolean), names[i].ru).toBe(true))
+  })
+  it('перевод имени с пометкой «по аяту» есть в переводе этого аята', () => {
+    meanings.forEach((m, i) => {
+      for (const lang of ['ru', 'tg'] as const) {
+        if (!m[lang].ayah) continue
+        const [s, a] = names[i].ref!
+        const verse = read(lang, s)[a - 1].toLowerCase()
+        // Сравниваем основы слов: в аяте имя может стоять в другом падеже.
+        for (const w of m[lang].short.toLowerCase().split(' ').filter((x) => x.length > 2)) {
+          expect(verse, `${names[i][lang]}: ${w}`).toContain(w.length > 4 ? w.slice(0, Math.max(4, w.length - 3)) : w)
+        }
+      }
+    })
   })
   it('слово действительно есть в указанном аяте', () => {
     names.forEach((n) => {

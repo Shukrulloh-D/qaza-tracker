@@ -8,7 +8,7 @@ import { CITIES } from '@/data/cities'
 import { LANG_NAMES, useT } from '@/i18n'
 import { PRAYERS } from '@/lib/prayer'
 import { loadSurah, SURAHS } from '@/lib/quran'
-import { METHODS, useSettings, type Lang, type MethodId, type Theme } from '@/store/settings'
+import { METHODS, useSettings, useTranslations, type Lang, type MethodId, type Theme } from '@/store/settings'
 
 export default function SettingsPage() {
   const t = useT()
@@ -125,6 +125,7 @@ function Stepper({ label, value, limit, onChange }: StepperProps) {
 function OfflineDownload() {
   const t = useT()
   const lang = useSettings((s) => s.lang)
+  const translations = useTranslations()
   const [done, setDone] = useState(0)
   const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
 
@@ -134,7 +135,8 @@ function OfflineDownload() {
     try {
       // По одной суре, чтобы не открывать 228 запросов разом.
       for (const s of SURAHS) {
-        await Promise.all([loadSurah(s.n, 'ar'), loadSurah(s.n, lang)])
+        // Язык интерфейса нужен дуа и историям, даже если в Коране выбран другой перевод.
+        await Promise.all((['ar', lang, ...translations] as const).map((l) => loadSurah(s.n, l)))
         setDone(s.n)
       }
       setState('done')

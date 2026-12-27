@@ -39,7 +39,8 @@ const initial = {
   /** Сдвиг хиджра-даты: начало месяца по наблюдению луны может отличаться на день. */
   hijriOffset: 0,
   arabicSize: 30,
-  showTranslation: true,
+  /** Переводы в Коране. null: тот же язык, что у приложения. [] : только арабский. */
+  translations: null as Lang[] | null,
 }
 
 type Data = typeof initial
@@ -54,6 +55,18 @@ const browserLang = (): Lang => {
 export const useSettings = create<SettingsState>()(
   persist((set) => ({ ...initial, lang: browserLang(), set: (patch) => set(patch) }), {
     name: 'qaza-settings',
-    version: 1,
+    version: 2,
+    // v1 хранила галочку showTranslation. Кто её снял, видит по-прежнему только арабский.
+    migrate: (old) => {
+      const { showTranslation, ...rest } = old as Data & { showTranslation?: boolean }
+      return (showTranslation === false ? { ...rest, translations: [] } : rest) as SettingsState
+    },
   }),
 )
+
+/** Какие переводы Корана показывать: выбранные человеком или на языке приложения. */
+export function useTranslations(): Lang[] {
+  const lang = useSettings((s) => s.lang)
+  const chosen = useSettings((s) => s.translations)
+  return chosen ?? [lang]
+}

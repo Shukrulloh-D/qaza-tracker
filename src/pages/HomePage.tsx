@@ -63,10 +63,10 @@ export function HomePage() {
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Shortcut
-          to={last ? `/quran/${last.s}?a=${last.a}` : '/quran/1'}
+          to={last ? `/quran/${last.s}?a=${last.a}` : '/quran'}
           icon={<BookOpenIcon className="size-5" />}
           label={last ? t.home.continueReading : t.home.startReading}
-          value={last ? `${surahName(last.s, lang)}, ${last.s}:${last.a}` : surahName(1, lang)}
+          value={last ? `${surahName(last.s, lang)}, ${last.s}:${last.a}` : 'العربية · RU · TG · EN'}
         />
         <Shortcut
           to="/qaza"
@@ -77,7 +77,7 @@ export function HomePage() {
       </div>
 
       <h2 className="mt-8 mb-3 text-lg font-semibold">{t.home.sections}</h2>
-      <SectionGrid keys={['names', 'hadith', 'duas', 'stories', 'tasbih', 'calendar', 'qibla']} />
+      <SectionGrid keys={['quran', 'names', 'hadith', 'duas', 'stories', 'tasbih', 'calendar', 'qibla']} />
     </>
   )
 }
