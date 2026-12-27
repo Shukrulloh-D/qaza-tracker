@@ -9,7 +9,8 @@ export const en: Dict = {
 
   nav: { home: 'Home', prayer: 'Prayer', quran: 'Quran', qaza: 'Qaza', more: 'More' },
   sections: {
-    names: ['99 Names of Allah', 'With the ayahs they appear in'],
+    quran: ['Quran', '114 surahs: Arabic text with English, Russian and Tajik translations'],
+    names: ['99 Names of Allah', 'Translation, meaning and ayahs'],
     hadith: ['Hadith', '723 hadiths with grade and source'],
     duas: ['Duas from the Quran', 'Supplications in the words of the Quran'],
     stories: ['Stories of the prophets', 'As the Quran tells them'],
@@ -22,7 +23,7 @@ export const en: Dict = {
   prayers: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
 
   home: {
-    next: 'Next', in: 'in', continueReading: 'Continue reading', startReading: 'Start reading the Quran',
+    next: 'Next', in: 'in', continueReading: 'Continue reading', startReading: 'Read the Quran',
     qazaLeft: 'Qaza left', qazaNone: 'Count your missed prayers', sections: 'Sections',
   },
   prayer: {
@@ -39,7 +40,7 @@ export const en: Dict = {
   quran: {
     title: 'Quran', surahs: 'Surahs', juz: 'Juz', bookmarks: 'Bookmarks', searchPlaceholder: 'Name or number, e.g. 2:255',
     mecca: 'Meccan', medina: 'Medinan', juzN: 'Juz', noBookmarks: 'No bookmarks yet. Tap the bookmark icon next to an ayah.',
-    translation: 'Translation', showTranslation: 'Show translation', fontSize: 'Arabic text size', play: 'Listen', stop: 'Stop',
+    translation: 'Translation', translations: 'Translation (choose one or more)', arabicOnly: 'Translation is off, only the Arabic text is shown.', fontSize: 'Arabic text size', play: 'Listen', stop: 'Stop',
     bookmark: 'Bookmark', next: 'Next surah', prev: 'Previous surah', audioError: 'Could not play audio. You need to be online.',
     meaning: 'A translation conveys the meaning and does not replace the Arabic text of the Quran.',
     textSearch: 'Search the translation', textSearchHint: 'A word from the translation, at least 3 letters', found: 'Found',
@@ -49,6 +50,10 @@ export const en: Dict = {
     listNote: 'The list comes from the hadith in at-Tirmidhi (3507). Darussalam graded the chain that lists the names one by one as weak, so each name shows whether it appears in the Quran.',
     exact: 'In the Quran', related: 'In the Quran in another form', none: 'Not found in the Quran in this exact form. The name is known from the hadith in at-Tirmidhi.',
     english: 'Meaning (from the hadith translation)',
+    fromAyah: 'The name is worded as in the translation of this ayah ({author}).',
+    unofficial: 'Unofficial translation of the name.',
+    textNote: 'The explanation was written for this app and has not been checked by an imam yet.',
+    pageNote: 'The meanings below come from the published English translation of the hadith.',
   },
   hadith: {
     more: 'Show more',
@@ -102,7 +107,7 @@ export const en: Dict = {
     names: '99 Names', hadith: 'Hadith', times: 'Prayer times and qibla', audio: 'Recitation', hijri: 'Hijri calendar',
     timesText: 'Calculated with the open-source adhan library. This is a calculation, not an official timetable.',
     audioText: 'Mishari Rashid al-Afasy, from EveryAyah.com. Requires internet.',
-    namesText: 'List and English meanings: Jami at-Tirmidhi, 3507 (Darussalam). The ayahs were selected and checked against the Quran text.',
+    namesText: 'List and English meanings: Jami at-Tirmidhi, 3507 (Darussalam). Russian and Tajik wordings follow the Quran translations above where possible. The rest, and all Russian and Tajik explanations, are unofficial and AI-written. The ayahs were selected and checked against the Quran text.',
     hijriText: 'The Umm al-Qura calendar built into the browser.',
     advice: 'This app does not replace a scholar. For questions of fiqh, ask an imam.',
   },

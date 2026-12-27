@@ -3,6 +3,7 @@ import { BookmarkIcon, SearchIcon } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { PageHeader } from '@/components/PageHeader'
+import { TranslationPicker } from '@/components/TranslationPicker'
 import { SurahNumber } from '@/components/SurahNumber'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -29,6 +30,10 @@ export default function QuranPage() {
           <span className="font-semibold">{surahName(last.s, lang)}, {last.s}:{last.a}</span>
         </Link>
       )}
+
+      <div className="bg-card mb-4 rounded-xl border p-3">
+        <TranslationPicker />
+      </div>
 
       <div className="relative mb-3">
         <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />

@@ -1,5 +1,5 @@
 import {
-  BookTextIcon, CalendarDaysIcon, CompassIcon, HandHeartIcon, LibraryIcon,
+  BookOpenIcon, BookTextIcon, CalendarDaysIcon, CompassIcon, HandHeartIcon, LibraryIcon,
   QuoteIcon, ScrollTextIcon, SettingsIcon, SparklesIcon, TargetIcon,
 } from 'lucide-react'
 import { Link } from 'react-router'
@@ -10,6 +10,7 @@ import type { ru } from '@/i18n/ru'
 export type SectionKey = keyof typeof ru.sections
 
 const ICONS: Record<SectionKey, typeof BookTextIcon> = {
+  quran: BookOpenIcon,
   names: SparklesIcon,
   hadith: QuoteIcon,
   duas: HandHeartIcon,

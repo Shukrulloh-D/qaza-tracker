@@ -4,13 +4,14 @@ import { Link, useParams, useSearchParams } from 'react-router'
 
 import { PageHeader } from '@/components/PageHeader'
 import { Status } from '@/components/Status'
+import { TranslationPicker } from '@/components/TranslationPicker'
 import { Button } from '@/components/ui/button'
 import { EDITIONS } from '@/data/translations'
-import { useT } from '@/i18n'
+import { LANG_NAMES, useT } from '@/i18n'
 import { arabicDigits, audioUrl, forFont, SURAHS, surahName, useSurah } from '@/lib/quran'
 import { cn } from '@/lib/utils'
 import { useReader } from '@/store/reader'
-import { useSettings } from '@/store/settings'
+import { useSettings, useTranslations } from '@/store/settings'
 
 export default function SurahPage() {
   const n = Number(useParams().surah)
@@ -24,21 +25,22 @@ function Reader({ n }: { n: number }) {
   const t = useT()
   const lang = useSettings((s) => s.lang)
   const size = useSettings((s) => s.arabicSize)
-  const showTranslation = useSettings((s) => s.showTranslation)
+  const translations = useTranslations()
   const set = useSettings((s) => s.set)
-  const edition = EDITIONS[lang]
   const bookmarks = useReader((s) => s.bookmarks)
   const toggleBookmark = useReader((s) => s.toggleBookmark)
   const [params] = useSearchParams()
   const target = Number(params.get('a')) || 1
 
   const surah = SURAHS[n - 1]
-  const { data, error, retry } = useSurah(n, ['ar', lang])
+  const { data, langs, error, retry } = useSurah(n, ['ar', ...translations])
   // Басмала — отдельный аят только в аль-Фатихе; в суре 9 её нет вовсе.
   const { data: fatiha } = useSurah(1, ['ar'])
   const audio = useAudio(n, surah.ayahs)
   const [copied, setCopied] = useState(0)
   const ready = data !== null
+  // Языки загруженного текста: после нажатия кнопки новый перевод появляется, когда скачается.
+  const shown = langs.filter((l) => l !== 'ar')
 
   useScrollTo(ready, target)
   useRememberPlace(ready, n)
@@ -46,7 +48,7 @@ function Reader({ n }: { n: number }) {
   const copy = async (a: number) => {
     if (!data) return
     try {
-      await navigator.clipboard.writeText(`${data[0][a - 1]}\n\n${data[1][a - 1]}\n(${surahName(n, lang)}, ${n}:${a})`)
+      await navigator.clipboard.writeText(`${data.map((verses) => verses[a - 1]).join('\n\n')}\n(${surahName(n, lang)}, ${n}:${a})`)
       setCopied(a)
       setTimeout(() => setCopied(0), 1500)
     } catch {
@@ -65,13 +67,10 @@ function Reader({ n }: { n: number }) {
       </PageHeader>
 
       <div className="bg-card mb-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border p-3 text-sm">
+        <TranslationPicker />
         <Button size="sm" variant={audio.current ? 'default' : 'outline'} onClick={() => (audio.current ? audio.stop() : audio.play(1))}>
           {audio.current ? <SquareIcon /> : <PlayIcon />}{audio.current ? t.quran.stop : t.quran.play}
         </Button>
-        <label className="flex cursor-pointer items-center gap-2">
-          <input type="checkbox" className="accent-primary size-4" checked={showTranslation} onChange={(e) => set({ showTranslation: e.target.checked })} />
-          {t.quran.showTranslation}
-        </label>
         <label className="flex flex-1 items-center gap-2">
           <span className="whitespace-nowrap">{t.quran.fontSize}</span>
           <input type="range" min={22} max={52} step={2} value={size} onChange={(e) => set({ arabicSize: Number(e.target.value) })} className="accent-primary min-w-24 flex-1" />
@@ -95,7 +94,12 @@ function Reader({ n }: { n: number }) {
                   <p lang="ar" className="arabic" style={{ fontSize: size }}>
                     {forFont(text)} <span className="text-gold whitespace-nowrap">﴿{arabicDigits(a)}﴾</span>
                   </p>
-                  {showTranslation && <p lang={lang} className="mt-2 text-[1.05rem] leading-relaxed whitespace-pre-line">{data[1][i]}</p>}
+                  {shown.map((l, k) => (
+                    <div key={l} className="mt-2">
+                      {shown.length > 1 && <span className="text-primary text-xs font-semibold">{LANG_NAMES[l]}</span>}
+                      <p lang={l} className="text-[1.05rem] leading-relaxed whitespace-pre-line">{data[k + 1][i]}</p>
+                    </div>
+                  ))}
                   <div className="text-muted-foreground mt-2 flex items-center gap-1">
                     <span className="mr-auto text-sm tabular-nums">{n}:{a}</span>
                     <Button variant="ghost" size="icon" onClick={() => (audio.current === a ? audio.stop() : audio.play(a))} aria-label={`${audio.current === a ? t.quran.stop : t.quran.play} ${n}:${a}`}>
@@ -112,10 +116,13 @@ function Reader({ n }: { n: number }) {
               )
             })}
           </ol>
-          {showTranslation && (
-            <p className="text-muted-foreground mt-4 text-sm">
-              {t.quran.translation}: {edition.author}, {edition.source} ({edition.version}). {t.quran.meaning}
-            </p>
+          {shown.length > 0 && (
+            <div className="text-muted-foreground mt-4 text-sm">
+              {shown.map((l) => (
+                <p key={l}>{LANG_NAMES[l]}: {EDITIONS[l].author}, {EDITIONS[l].source} ({EDITIONS[l].version})</p>
+              ))}
+              <p>{t.quran.meaning}</p>
+            </div>
           )}
         </>
       )}
