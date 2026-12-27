@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { fill, useT } from '@/i18n'
 
 type Props = {
   name: string | null
@@ -15,16 +16,17 @@ type Props = {
 }
 
 export function DeleteDialog({ name, onOpenChange, onConfirm }: Props) {
+  const t = useT()
   return (
     <Dialog open={name !== null} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Удалить «{name}»?</DialogTitle>
-          <DialogDescription>Блок и его счётчик пропадут без возможности вернуть.</DialogDescription>
+          <DialogTitle>{fill(t.qaza.deleteTitle, { name: name ?? '' })}</DialogTitle>
+          <DialogDescription>{t.qaza.deleteText}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" size="lg" onClick={() => onOpenChange(false)}>
-            Отмена
+            {t.cancel}
           </Button>
           <Button
             variant="destructive"
@@ -34,7 +36,7 @@ export function DeleteDialog({ name, onOpenChange, onConfirm }: Props) {
               onOpenChange(false)
             }}
           >
-            Удалить
+            {t.remove}
           </Button>
         </DialogFooter>
       </DialogContent>

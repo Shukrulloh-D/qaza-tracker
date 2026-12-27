@@ -12,11 +12,23 @@ export default defineConfig({
     // PWA: сайт можно «установить» на телефон и открывать без интернета.
     VitePWA({
       registerType: 'autoUpdate', // новая версия подхватывается сама
+      workbox: {
+        // Коран не кладём в стартовую загрузку (это мегабайты). Открытая сура остаётся
+        // в кэше и дальше работает без сети; в фоне проверяется, нет ли исправлений.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/data/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'texts' },
+          },
+        ],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+      },
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Каза намазы',
+        name: 'Каза: намаз и Коран',
         short_name: 'Каза',
-        description: 'Счётчик пропущенных намазов',
+        description: 'Коран, время намаза, хадисы, 99 имён и счётчик каза',
         lang: 'ru',
         theme_color: '#0f7a5c',
         background_color: '#0f7a5c',

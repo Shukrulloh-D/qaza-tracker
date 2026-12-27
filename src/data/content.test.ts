@@ -1,0 +1,106 @@
+/// <reference types="node" />
+import { existsSync, readFileSync } from 'node:fs'
+import { getSurahMeta } from 'quran-meta/hafs'
+import { describe, expect, it } from 'vitest'
+
+import { en } from '@/i18n/en'
+import { ru } from '@/i18n/ru'
+import { tg } from '@/i18n/tg'
+
+import juz from './juz.json'
+import names from './names.json'
+import { DUAS, STORIES } from './passages'
+import surahs from './surahs.json'
+import { AVAILABLE } from './translations'
+
+const read = (lang: string, n: number): string[] => JSON.parse(readFileSync(`public/data/quran/${lang}/${n}.json`, 'utf8'))
+const ar = surahs.map((s) => read('ar', s.n))
+
+/** Убирает огласовки и сводит варианты алифа к одному, чтобы сравнивать слова. */
+const bare = (s: string) => s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[ٱأإآ]/g, 'ا')
+
+describe('Коран', () => {
+  it('114 сур и 6236 аятов, как в независимом справочнике quran-meta', () => {
+    expect(surahs).toHaveLength(114)
+    expect(ar.flat()).toHaveLength(6236)
+    surahs.forEach((s) => expect(s.ayahs, `сура ${s.n}`).toBe(getSurahMeta(s.n as 1).ayahCount))
+  })
+
+  it.each(Object.keys(AVAILABLE).filter((l) => AVAILABLE[l as 'ru']))('%s: у каждого аята есть перевод', (lang) => {
+    surahs.forEach((s, i) => {
+      const verses = read(lang, s.n)
+      expect(verses, `сура ${s.n}`).toHaveLength(ar[i].length)
+      verses.forEach((v, j) => {
+        expect(v.trim().length, `${s.n}:${j + 1}`).toBeGreaterThan(0)
+        expect(v, `${s.n}:${j + 1}`).not.toMatch(/<[a-z/]|&[a-z]+;|\uFFFD/i)
+      })
+    })
+  })
+
+  it('начало известных сур на месте', () => {
+    expect(bare(ar[0][0])).toBe('بسم الله الرحمن الرحيم')
+    expect(bare(ar[111][0])).toBe('قل هو الله احد')
+    expect(bare(ar[1][254])).toContain('الحي القيوم')
+    // Басмала показывается отдельно, поэтому в первых аятах других сур её быть не должно.
+    ar.slice(1).forEach((s) => expect(bare(s[0]).startsWith('بسم الله')).toBe(false))
+  })
+
+  it('30 джузов по возрастанию', () => {
+    expect(juz).toHaveLength(30)
+    const ids = juz.map(([s, a]) => s * 1000 + a)
+    expect(ids).toEqual([...ids].sort((x, y) => x - y))
+  })
+})
+
+describe('99 имён', () => {
+  it('ровно 99, у каждого есть все поля', () => {
+    expect(names).toHaveLength(99)
+    names.forEach((n) => expect([n.ar, n.en, n.enName, n.ru, n.tg].every(Boolean), n.ru).toBe(true))
+  })
+  it('слово действительно есть в указанном аяте', () => {
+    names.forEach((n) => {
+      if ('ref' in n && n.ref) expect(bare(ar[n.ref[0] - 1][n.ref[1] - 1]).replace(/ا?ى/g, 'ى'), n.ru).toContain(n.word)
+    })
+  })
+})
+
+describe('Дуа и истории', () => {
+  it('все отрывки существуют', () => {
+    for (const [s, from, to] of [...DUAS.map((d) => d.ref), ...STORIES.flatMap((x) => x.refs)]) {
+      expect(from).toBeLessThanOrEqual(to)
+      expect(ar[s - 1][to - 1], `${s}:${to}`).toBeTruthy()
+    }
+  })
+  it('в каждой дуа есть обращение или упование', () => {
+    DUAS.forEach(({ id, ref: [s, from, to] }) => {
+      const text = bare(ar[s - 1].slice(from - 1, to).join(' '))
+      expect(text, id).toMatch(/رب|اللهم|حسبي الله|لا اله الا انت/)
+    })
+  })
+  it('имя из истории встречается в каждом её отрывке', () => {
+    STORIES.forEach(({ id, word, refs }) =>
+      refs.forEach(([s, from, to]) =>
+        expect(bare(ar[s - 1].slice(from - 1, to).join(' ')), `${id} ${s}:${from}-${to}`).toContain(word),
+      ),
+    )
+  })
+  it('у всех есть названия на трёх языках', () => {
+    for (const t of [ru, tg, en]) {
+      expect(Object.keys(t.duas.items).sort()).toEqual(DUAS.map((d) => d.id).sort())
+      expect(Object.keys(t.stories.items).sort()).toEqual(STORIES.map((s) => s.id).sort())
+    }
+  })
+})
+
+describe('Хадисы', () => {
+  it('у каждого есть арабский текст, перевод и ссылка на сборник', () => {
+    expect(existsSync('public/data/hadith.json')).toBe(true)
+    const list = JSON.parse(readFileSync('public/data/hadith.json', 'utf8'))
+    expect(new Set(list.map((h: { id: string }) => h.id)).size).toBe(list.length)
+    for (const h of list) {
+      expect(h.ar, h.id).toMatch(/[\u0600-\u06FF]{3}/)
+      expect(Object.keys(h.tr).length, h.id).toBeGreaterThan(0)
+      for (const x of Object.values<{ text: string; ref: string }>(h.tr)) expect(x.text && x.ref, h.id).toBeTruthy()
+    }
+  })
+})
