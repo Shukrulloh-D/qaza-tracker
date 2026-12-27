@@ -95,7 +95,7 @@
 @utility arabic {
   font-family: var(--font-quran);
   direction: rtl;
-  line-height: 2.3;
+  line-height: 2.3 !important; /* сильнее, чем у классов text-xl и т. п. */
 }
 
 /* Восьмиконечная звезда (руб аль-хизб) вокруг номера суры и аята. */

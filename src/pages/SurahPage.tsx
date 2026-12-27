@@ -62,7 +62,7 @@ function Reader({ n }: { n: number }) {
         title={`${n}. ${surah[lang][0]}`}
         subtitle={`${surah[lang][1]}. ${surah.place === 'mecca' ? t.quran.mecca : t.quran.medina}, ${surah.ayahs} ${t.ayahs}`}
       >
-        <span lang="ar" className="arabic text-3xl leading-none">{surah.ar}</span>
+        <span lang="ar" className="arabic text-3xl">{surah.ar}</span>
       </PageHeader>
 
       <div className="bg-card mb-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border p-3 text-sm">

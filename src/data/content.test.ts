@@ -80,7 +80,7 @@ describe('Дуа и истории', () => {
   it('имя из истории встречается в каждом её отрывке', () => {
     STORIES.forEach(({ id, word, refs }) =>
       refs.forEach(([s, from, to]) =>
-        expect(bare(ar[s - 1].slice(from - 1, to).join(' ')), `${id} ${s}:${from}-${to}`).toContain(word),
+        expect(bare(ar[s - 1].slice(from - 1, to).join(' ')), `${id} ${s}:${from}-${to}`).toMatch(new RegExp(word)),
       ),
     )
   })

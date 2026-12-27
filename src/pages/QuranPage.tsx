@@ -78,7 +78,7 @@ function SurahGrid({ surahs }: { surahs: Surah[] }) {
             <span className="block truncate font-semibold">{s[lang][0]}</span>
             <span className="text-muted-foreground block truncate text-sm">{s[lang][1]}, {s.ayahs} {t.ayahs}</span>
           </span>
-          <span lang="ar" className="arabic text-xl leading-none">{s.ar}</span>
+          <span lang="ar" className="arabic text-xl">{s.ar}</span>
         </Link>
       ))}
     </div>

@@ -25,7 +25,9 @@ const SourcesPage = lazy(() => import('@/pages/SourcesPage'))
 export default function App() {
   const t = useT()
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   useEffect(() => {
     document.title = t.appName
   }, [t])

@@ -31,7 +31,7 @@ export const DUAS: { id: string; ref: Passage }[] = [
   { id: 'nuh', ref: [71, 28, 28] },
 ]
 
-/** word — имя в арабском тексте (без огласовок): тест проверяет, что оно есть в отрывках. */
+/** word — имя в арабском тексте (без огласовок, варианты через |): тест проверяет, что оно есть в отрывках. */
 export const STORIES: { id: string; word: string; refs: Passage[] }[] = [
   { id: 'adam', word: 'ادم', refs: [[2, 30, 39], [7, 11, 27], [20, 115, 123]] },
   { id: 'nuh', word: 'نوح', refs: [[11, 25, 49], [23, 23, 30], [71, 1, 28]] },
@@ -46,7 +46,7 @@ export const STORIES: { id: string; word: string; refs: Passage[] }[] = [
   { id: 'dawud', word: 'داود', refs: [[2, 246, 251], [38, 17, 26]] },
   { id: 'sulayman', word: 'سليمن', refs: [[27, 15, 44], [34, 12, 14], [38, 30, 40]] },
   { id: 'ayyub', word: 'ايوب', refs: [[21, 83, 84], [38, 41, 44]] },
-  { id: 'yunus', word: 'يونس', refs: [[21, 87, 88], [37, 139, 148]] },
+  { id: 'yunus', word: 'يونس|ذا النون', refs: [[21, 87, 88], [37, 139, 148]] },
   { id: 'zakariyya', word: 'زكريا', refs: [[3, 38, 41], [19, 2, 15]] },
   { id: 'maryam', word: 'مريم', refs: [[3, 42, 60], [19, 16, 36]] },
   { id: 'cave', word: 'الكهف', refs: [[18, 9, 26]] },
